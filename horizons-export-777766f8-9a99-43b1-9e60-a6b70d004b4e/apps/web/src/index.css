@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 39% 5%;
+    --foreground: 213 25% 97%;
+    --card: 213 33% 10%;
+    --card-foreground: 213 25% 97%;
+    --popover: 213 33% 10%;
+    --popover-foreground: 213 25% 97%;
+    --primary: 218 100% 65%;
+    --primary-foreground: 216 39% 5%;
+    --secondary: 214 27% 12%;
+    --secondary-foreground: 213 25% 97%;
+    --muted: 214 27% 12%;
+    --muted-foreground: 212 13% 65%;
+    --accent: 188 85% 53%;
+    --accent-foreground: 216 39% 5%;
+    --destructive: 354 100% 68%;
+    --destructive-foreground: 213 25% 97%;
+    --border: 213 22% 18%;
+    --input: 213 22% 18%;
+    --ring: 218 100% 65%;
+    --radius: 1rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #070A0F;
+  color: #F5F7FA;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #4F8CFF 0%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-primary { background-image: linear-gradient(100deg, #4F8CFF 0%, #22D3EE 100%); }
+.grad-secondary { background-image: linear-gradient(100deg, #7C5CFF 0%, #4F8CFF 100%); }
+
+.hairline {
+  border: 1px solid rgba(245, 247, 250, 0.08);
+}
+
+.surface {
+  background: #111821;
+  border: 1px solid rgba(245, 247, 250, 0.07);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(79, 140, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 140, 255, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+::selection { background: rgba(79, 140, 255, 0.35); }
+
+*:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 2px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+  html { scroll-behavior: auto; }
+}
